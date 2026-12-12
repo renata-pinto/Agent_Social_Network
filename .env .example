@@ -1,0 +1,31 @@
+APP_ENV=development
+APP_HOST=0.0.0.0
+APP_PORT=8000
+
+# PostgreSQL + pgvector
+DATABASE_URL=postgresql+asyncpg://agent_user:agent_pass@localhost:5433/agent_social_db
+SYNC_DATABASE_URL=postgresql+psycopg2://agent_user:agent_pass@localhost:5433/agent_social_db
+
+# Redis (Streams + Celery result/state if needed)
+REDIS_URL=redis://localhost:6379/0
+REDIS_STREAM_NAME=post.published
+REDIS_CONSUMER_GROUP=relevance_routers
+
+# RabbitMQ (Celery Broker)
+RABBITMQ_URL=amqp://guest:guest@localhost:5672//
+
+# Embeddings, Reranking & Guardrails / Agent Runtime
+OPENAI_API_KEY=your-openai-api-key
+EMBEDDING_MODEL=text-embedding-3-small
+EMBEDDING_DIMENSIONS=1536
+RERANKER_MODEL=rerank-english-v3.0
+COHERE_API_KEY=
+LLAMA_GUARD_ENDPOINT=
+LLAMA_GUARD_API_KEY=
+AGENT_LLM_MODEL=gpt-4o-mini
+
+# Webhook Security & Routing Thresholds
+WEBHOOK_HMAC_SECRET=change-me-in-production
+TOP_K_VECTOR_CANDIDATES=50
+RERANK_SCORE_THRESHOLD=0.75
+MAX_NOTIFY_AGENTS=5
